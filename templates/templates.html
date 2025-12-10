@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard UMKM Kelurahan Penggilingan</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+</head>
+
+<body class="p-4">
+
+<h2 class="mb-3">Dashboard Analisis UMKM</h2>
+
+<div class="row mb-4">
+    <div class="col">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5>Total UMKM</h5>
+                <h2>{{ total_umkm }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5>Total Cluster</h5>
+                <h2>{{ total_cluster }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5>Noise (-1)</h5>
+                <h2>{{ noise }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Tabel UMKM (20 Data Pertama)</h4>
+{{ tables|safe }}
+
+<a class="btn btn-secondary mt-3" href="/download">Download CSV</a>
+
+<hr>
+
+<h4>Grafik UMKM per Cluster</h4>
+<img src="/static/cluster_plot.png" width="60%">
+
+<h4 class="mt-4">Grafik UMKM per Tahun</h4>
+<img src="/static/tahun_plot.png" width="60%">
+
+</body>
+</html>
